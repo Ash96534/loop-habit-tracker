@@ -1,0 +1,130 @@
+{
+  "format": "loop-schedule-bundle",
+  "version": 1,
+  "exportedAt": "2026-12-31T20:00:00Z",
+  "unknownBundleField": "ignored by readers",
+  "habits": [
+    {
+      "uuid": "a1000000000000000000000000000001",
+      "name": "Meditate",
+      "question": "Did you meditate today?",
+      "description": "10 minutes of breathing",
+      "category": "Mind",
+      "color": { "index": 8, "hex": "#00897B" },
+      "type": "yes_no",
+      "target": { "type": "at_least", "value": 0.0, "unit": "" },
+      "frequency": { "numerator": 1, "denominator": 1 },
+      "reminder": null,
+      "archived": false
+    },
+    {
+      "uuid": "a1000000000000000000000000000002",
+      "name": "Read 30 pages",
+      "question": "",
+      "description": "",
+      "category": "Learning",
+      "color": { "index": 11, "hex": "#1976D2" },
+      "type": "yes_no",
+      "frequency": { "numerator": 3, "denominator": 7 },
+      "reminder": { "hour": 20, "minute": 30, "days": 127 },
+      "archived": false
+    },
+    {
+      "uuid": "a1000000000000000000000000000003",
+      "name": "Gym",
+      "category": "Health",
+      "color": { "index": 1 },
+      "type": "yes_no",
+      "frequency": { "numerator": 3, "denominator": 7 },
+      "reminder": { "hour": 7, "minute": 0, "days": 62 },
+      "archived": false
+    },
+    {
+      "uuid": "a1000000000000000000000000000004",
+      "name": "Run",
+      "category": "Health",
+      "color": { "index": 16 },
+      "type": "numerical",
+      "target": { "type": "at_least", "value": 5.0, "unit": "km" },
+      "frequency": { "numerator": 3, "denominator": 7 },
+      "reminder": { "hour": 18, "minute": 0, "days": 62 },
+      "archived": false
+    },
+    {
+      "uuid": "a1000000000000000000000000000005",
+      "name": "Drink water",
+      "question": "How much water did you drink?",
+      "color": { "index": 13 },
+      "type": "numerical",
+      "target": { "type": "at_least", "value": 2.0, "unit": "L" },
+      "frequency": { "numerator": 1, "denominator": 1 },
+      "reminder": null
+    },
+    {
+      "uuid": "a1000000000000000000000000000006",
+      "name": "Limit social media",
+      "description": "Stay under one hour a day",
+      "category": "Digital",
+      "color": { "index": 0 },
+      "type": "numerical",
+      "target": { "type": "at_most", "value": 1.0, "unit": "hours" },
+      "frequency": { "numerator": 1, "denominator": 1 },
+      "reminder": { "hour": 21, "minute": 0, "days": 127 }
+    },
+    {
+      "uuid": "a1000000000000000000000000000007",
+      "name": "Weekly review",
+      "category": "Work",
+      "color": { "index": 12 },
+      "type": "yes_no",
+      "frequency": { "numerator": 1, "denominator": 7 },
+      "reminder": { "hour": 17, "minute": 0, "days": 65 }
+    },
+    {
+      "uuid": "a1000000000000000000000000000008",
+      "name": "Stretch",
+      "color": { "index": 5 },
+      "type": "yes_no",
+      "frequency": { "numerator": 7, "denominator": 7 },
+      "reminder": null
+    },
+    {
+      "uuid": "a1000000000000000000000000000009",
+      "name": "Old journal",
+      "question": "Did you journal?",
+      "description": "Retired habit",
+      "color": { "index": 18 },
+      "type": "yes_no",
+      "frequency": { "numerator": 1, "denominator": 1 },
+      "archived": true
+    },
+    {
+      "uuid": "a1000000000000000000000000000010",
+      "name": "冥想 🧘 unicode",
+      "question": "你今天冥想了吗？",
+      "description": "üñïçødé ✓",
+      "category": "Mind 🧠",
+      "color": { "index": 14 },
+      "type": "yes_no",
+      "frequency": { "numerator": 2, "denominator": 7 },
+      "reminder": { "hour": 8, "minute": 15, "days": 127 }
+    },
+    {
+      "uuid": "a1000000000000000000000000000011",
+      "name": "Zero-day reminder",
+      "color": { "index": 19 },
+      "type": "yes_no",
+      "frequency": { "numerator": 1, "denominator": 1 },
+      "reminder": { "hour": 9, "minute": 0, "days": 0 }
+    },
+    {
+      "uuid": "a1000000000000000000000000000012",
+      "name": "Future fields",
+      "color": { "index": 6 },
+      "type": "yes_no",
+      "frequency": { "numerator": 2, "denominator": 3 },
+      "futureField": "ignored",
+      "nested": { "a": 1 }
+    }
+  ]
+}

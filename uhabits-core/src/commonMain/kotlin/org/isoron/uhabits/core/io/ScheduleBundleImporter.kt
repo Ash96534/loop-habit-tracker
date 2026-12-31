@@ -126,7 +126,9 @@ class ScheduleBundleImporter(
                 throw ScheduleBundleException("$where has an invalid target value ${s.target.value}")
             }
             val f = s.frequency
-            if (f.denominator < 1 || f.numerator < 0 || f.numerator > f.denominator) {
+            // numerator 0 is rejected: Habit.recompute() cannot schedule a
+            // habit that is never due (it crashes recomputeFrom)
+            if (f.denominator < 1 || f.numerator < 1 || f.numerator > f.denominator) {
                 throw ScheduleBundleException(
                     "$where has an invalid frequency ${f.numerator}/${f.denominator}"
                 )
