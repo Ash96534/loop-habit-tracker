@@ -208,6 +208,17 @@ class ScheduleBundleTest : BaseUnitTest() {
     }
 
     @Test
+    fun byteOrderMarkIsTolerated() = runTest {
+        val habit = fixtures.createEmptyHabit(name = "BOM habit")
+        habitList.add(habit)
+
+        val target = newList()
+        val report = importInto(target, "\uFEFF" + export())
+        assertEquals(listOf("BOM habit"), report.created)
+        assertEquals("BOM habit", target.getByUUID(habit.uuid)!!.name)
+    }
+
+    @Test
     fun nullAndZeroDayReminders() = runTest {
         val daily = fixtures.createEmptyHabit(name = "No reminder")
         habitList.add(daily)

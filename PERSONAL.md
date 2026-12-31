@@ -43,7 +43,8 @@ Rules the importer enforces:
 - `reminder`: nullable; `hour 0..23`, `minute 0..59`, `days` bitmask `0..127`
   (`days: 0` → no reminder).
 - `color.index` is authoritative on import (0..19); `hex` is informational.
-- Unknown fields are ignored, so future readers stay compatible.
+- Unknown fields are ignored, so future readers stay compatible; a leading
+  UTF-8 BOM (saved by Windows editors) is tolerated.
 - Validation is all-or-nothing: a bad entry aborts the whole bundle with a
   message naming it (`Habit #3 (Gym) has an invalid reminder 24:0`).
 

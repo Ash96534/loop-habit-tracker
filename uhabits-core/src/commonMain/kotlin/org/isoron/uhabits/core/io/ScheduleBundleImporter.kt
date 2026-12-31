@@ -82,7 +82,7 @@ class ScheduleBundleImporter(
 
     private fun decode(text: String): ScheduleBundle {
         val bundle = try {
-            json.decodeFromString<ScheduleBundle>(text)
+            json.decodeFromString<ScheduleBundle>(text.trimStart('\uFEFF'))
         } catch (e: SerializationException) {
             throw ScheduleBundleException("Not a valid schedule bundle: ${e.message}")
         } catch (e: IllegalArgumentException) {
