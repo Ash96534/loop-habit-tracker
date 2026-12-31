@@ -30,14 +30,16 @@ class GenericImporter(
     loopDBImporter: LoopDBImporter,
     rewireDBImporter: RewireDBImporter,
     tickmateDBImporter: TickmateDBImporter,
-    habitBullCSVImporter: HabitBullCSVImporter
+    habitBullCSVImporter: HabitBullCSVImporter,
+    scheduleBundleFileImporter: ScheduleBundleFileImporter
 ) : AbstractImporter() {
 
     var importers: List<AbstractImporter> = listOf(
         loopDBImporter,
         rewireDBImporter,
         tickmateDBImporter,
-        habitBullCSVImporter
+        habitBullCSVImporter,
+        scheduleBundleFileImporter
     )
 
     override suspend fun canHandle(file: UserFile): Boolean {

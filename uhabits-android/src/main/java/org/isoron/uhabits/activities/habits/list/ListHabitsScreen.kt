@@ -73,6 +73,7 @@ import org.isoron.uhabits.inject.ActivityScope
 import org.isoron.uhabits.intents.IntentFactory
 import org.isoron.uhabits.tasks.ExportDBTaskFactory
 import org.isoron.uhabits.tasks.ImportDataTask
+import org.isoron.uhabits.tasks.ExportSchedulesTaskFactory
 import org.isoron.uhabits.tasks.ImportDataTaskFactory
 import org.isoron.uhabits.utils.ColorUtils
 import org.isoron.uhabits.utils.copyTo
@@ -93,6 +94,8 @@ const val RESULT_BUG_REPORT = 104
 const val RESULT_REPAIR_DB = 105
 const val REQUEST_OPEN_DOCUMENT = 106
 const val REQUEST_SETTINGS = 107
+const val RESULT_EXPORT_SCHEDULES = 108
+const val RESULT_IMPORT_SCHEDULES = 109
 
 @Inject
 @ActivityScope
@@ -106,6 +109,7 @@ class ListHabitsScreen(
     private val allHabits: HabitList,
     private val taskRunner: TaskRunner,
     private val exportDBFactory: ExportDBTaskFactory,
+    private val exportSchedulesFactory: ExportSchedulesTaskFactory,
     private val importTaskFactory: ImportDataTaskFactory,
     private val colorPickerFactory: ColorPickerDialogFactory,
     private val behavior: Lazy<ListHabitsBehavior>,
@@ -179,6 +183,8 @@ class ListHabitsScreen(
             RESULT_IMPORT_DATA -> showImportScreen()
             RESULT_EXPORT_CSV -> behavior.value.onExportCSV()
             RESULT_EXPORT_DB -> onExportDB()
+            RESULT_EXPORT_SCHEDULES -> onExportSchedules()
+            RESULT_IMPORT_SCHEDULES -> showImportScreen()
             RESULT_BUG_REPORT -> behavior.value.onSendBugReport()
             RESULT_REPAIR_DB -> behavior.value.onRepairDB()
         }
@@ -408,6 +414,18 @@ class ListHabitsScreen(
             exportDBFactory.create { filename ->
                 if (filename != null) {
                     activity.showSendFileScreen(filename)
+                } else {
+                    activity.showMessage(activity.resources.getString(R.string.could_not_export))
+                }
+            }
+        )
+    }
+
+    private fun onExportSchedules() {
+        taskRunner.execute(
+            exportSchedulesFactory.create { filename ->
+                if (filename != null) {
+                    activity.showSendFileScreen(filename, "application/json")
                 } else {
                     activity.showMessage(activity.resources.getString(R.string.could_not_export))
                 }

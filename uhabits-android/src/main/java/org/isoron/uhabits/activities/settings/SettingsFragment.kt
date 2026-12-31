@@ -43,7 +43,9 @@ import org.isoron.uhabits.R
 import org.isoron.uhabits.activities.habits.list.RESULT_BUG_REPORT
 import org.isoron.uhabits.activities.habits.list.RESULT_EXPORT_CSV
 import org.isoron.uhabits.activities.habits.list.RESULT_EXPORT_DB
+import org.isoron.uhabits.activities.habits.list.RESULT_EXPORT_SCHEDULES
 import org.isoron.uhabits.activities.habits.list.RESULT_IMPORT_DATA
+import org.isoron.uhabits.activities.habits.list.RESULT_IMPORT_SCHEDULES
 import org.isoron.uhabits.activities.habits.list.RESULT_REPAIR_DB
 import org.isoron.uhabits.core.preferences.Preferences
 import org.isoron.uhabits.core.ui.NotificationTray
@@ -93,6 +95,8 @@ class SettingsFragment : PreferenceFragmentCompat(), OnSharedPreferenceChangeLis
         setResultOnPreferenceClick("importData", RESULT_IMPORT_DATA)
         setResultOnPreferenceClick("exportCSV", RESULT_EXPORT_CSV)
         setResultOnPreferenceClick("exportDB", RESULT_EXPORT_DB)
+        setResultOnPreferenceClick("exportSchedules", RESULT_EXPORT_SCHEDULES)
+        setResultOnPreferenceClick("importSchedules", RESULT_IMPORT_SCHEDULES)
         setResultOnPreferenceClick("repairDB", RESULT_REPAIR_DB)
         setResultOnPreferenceClick("bugReport", RESULT_BUG_REPORT)
     }

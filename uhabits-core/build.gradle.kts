@@ -21,6 +21,7 @@ plugins {
     kotlin("multiplatform")
     alias(libs.plugins.ktlint.plugin)
     alias(libs.plugins.mokkery)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -42,6 +43,7 @@ kotlin {
             dependencies {
                 implementation(kotlin("stdlib-common"))
                 implementation(libs.kotlinx.coroutines.core)
+                implementation(libs.kotlinx.serialization.json)
                 compileOnly(libs.kotlin.inject.runtime)
             }
         }

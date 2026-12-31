@@ -119,7 +119,7 @@ fun Activity.showMessage(msg: String) {
     this.findViewById<View>(android.R.id.content).showMessage(msg)
 }
 
-fun Activity.showSendFileScreen(archiveFilename: String) {
+fun Activity.showSendFileScreen(archiveFilename: String, mimeType: String = "application/zip") {
     val uri = Uri.parse(archiveFilename)
     val fileUri = if (uri.scheme == "content") {
         uri
@@ -130,7 +130,7 @@ fun Activity.showSendFileScreen(archiveFilename: String) {
     this.startActivitySafely(
         Intent().apply {
             action = Intent.ACTION_SEND
-            type = "application/zip"
+            type = mimeType
             putExtra(Intent.EXTRA_STREAM, fileUri)
             flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
         }
