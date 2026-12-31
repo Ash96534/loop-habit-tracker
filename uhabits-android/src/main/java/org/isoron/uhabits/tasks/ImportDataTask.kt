@@ -23,6 +23,8 @@ import org.isoron.platform.io.UserFile
 import org.isoron.platform.io.begin
 import org.isoron.platform.io.commit
 import org.isoron.uhabits.core.io.GenericImporter
+import org.isoron.uhabits.core.io.ImportReport
+import org.isoron.uhabits.core.io.ScheduleBundleFileImporter
 import org.isoron.uhabits.core.models.ModelFactory
 import org.isoron.uhabits.core.models.sqlite.SQLModelFactory
 import org.isoron.uhabits.core.tasks.Task
@@ -34,12 +36,19 @@ class ImportDataTask(
     private val listener: Listener
 ) : Task {
     private var result = 0
+    private var report: ImportReport? = null
     private val modelFactory: SQLModelFactory = modelFactory as SQLModelFactory
     override suspend fun doInBackground() {
+        report = null
         modelFactory.database.begin()
         try {
             if (importer.canHandle(file)) {
                 importer.importHabitsFromFile(file)
+                val scheduleImporter =
+                    importer.importers.filterIsInstance<ScheduleBundleFileImporter>().firstOrNull()
+                if (scheduleImporter != null && scheduleImporter.canHandle(file)) {
+                    report = scheduleImporter.lastReport
+                }
                 result = SUCCESS
                 modelFactory.database.commit()
             } else {
@@ -55,11 +64,11 @@ class ImportDataTask(
     }
 
     override fun onPostExecute() {
-        listener.onImportDataFinished(result)
+        listener.onImportDataFinished(result, report)
     }
 
     fun interface Listener {
-        fun onImportDataFinished(result: Int)
+        fun onImportDataFinished(result: Int, report: ImportReport?)
     }
 
     companion object {

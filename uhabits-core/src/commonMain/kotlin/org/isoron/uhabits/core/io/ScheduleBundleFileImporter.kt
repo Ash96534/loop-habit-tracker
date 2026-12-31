@@ -43,8 +43,16 @@ class ScheduleBundleFileImporter(
         }
     }
 
+    /**
+     * Outcome of the last bundle imported through this importer, so callers
+     * can tell the user how many habits were created or updated.
+     */
+    var lastReport: ImportReport? = null
+        private set
+
     override suspend fun importHabitsFromFile(file: UserFile) {
-        ScheduleBundleImporter(habitList, modelFactory).import(readText(file))
+        lastReport = null
+        lastReport = ScheduleBundleImporter(habitList, modelFactory).import(readText(file))
     }
 
     private suspend fun readText(file: UserFile): String = file.lines().joinToString("\n")

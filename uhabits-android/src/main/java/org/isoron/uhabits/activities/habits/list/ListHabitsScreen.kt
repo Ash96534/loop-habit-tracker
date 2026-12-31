@@ -389,11 +389,20 @@ class ListHabitsScreen(
 
     private fun onImportData(file: org.isoron.platform.io.UserFile, onFinished: () -> Unit) {
         taskRunner.execute(
-            importTaskFactory.create(file) { result ->
+            importTaskFactory.create(file) { result, report ->
                 when (result) {
                     ImportDataTask.SUCCESS -> {
                         refresh()
-                        activity.showMessage(activity.resources.getString(R.string.habits_imported))
+                        val msg = if (report != null) {
+                            activity.resources.getString(
+                                R.string.schedules_imported,
+                                report.created.size,
+                                report.updated.size
+                            )
+                        } else {
+                            activity.resources.getString(R.string.habits_imported)
+                        }
+                        activity.showMessage(msg)
                     }
 
                     ImportDataTask.NOT_RECOGNIZED -> {

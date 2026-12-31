@@ -200,6 +200,7 @@ class ScheduleBundleTest : BaseUnitTest() {
         assertTrue(fileImporter.canHandle(file))
         fileImporter.importHabitsFromFile(file)
         assertEquals("Meditate", target.getByUUID(habit.uuid)!!.name)
+        assertEquals(listOf("Meditate"), fileImporter.lastReport?.created)
 
         val other = fileOpener.openUserFile("other.json")
         other.writeString("{\"a\": 1}")
